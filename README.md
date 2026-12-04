@@ -1,29 +1,31 @@
-# Aplikasi Resmi Samudera Kepri (Android)
+# Samudera Kepri — Native Android Application
 
-Aplikasi mobile resmi **Samudera Kepri** (`com.samuderakepri`) untuk mengakses berita terkini, liputan investigasi **Bedah Gelar Fakta**, serta kanal **SamuderaKepri TV** dari Kepulauan Riau dan tingkat nasional secara cepat dan ringan.
+Aplikasi berita resmi **PT Media Samudera Kepri** (`com.samuderakepri`) yang dibangun ulang secara native menggunakan **Kotlin** dan **Jetpack Compose (Material 3)**, dengan dukungan sinkronisasi awan **Firebase Auth & Cloud Firestore** serta monetisasi **Google AdMob**.
 
-🌐 **Situs Resmi:** [https://www.samuderakepri.co.id](https://www.samuderakepri.co.id)  
-📦 **Package Name:** `com.samuderakepri`  
-📱 **Platform:** Android (Minimum Android 7.0 / API 24)  
-🔖 **Versi Rilis Terkini:** `v2.0.2.0` (`versionCode` 4)
+## Fitur Utama
 
----
+- **Splash Screen & Adaptive Icon (`SplashScreen`)**: Layar pembuka animasi 2 detik dengan gradasi kuning-oranye (`#FCD34D` → `#FB923C`), simbol S Samudera Kepri, tipografi tegas `#1E3A8A`, *loading bar*, dan transisi *cross-fade* otomatis pada 2,5 detik ke beranda.
+- **Beranda (`HomeScreen`)**: *Masthead* berita dengan tanggal lokal Indonesia, bilah kategori horizontal (`Beranda`, `Kabar Terkini`, `Investigasi`, `Politik & Pemerintahan`, `Ekonomi & Bisnis`, `Hukum & Kriminal`, `Pendidikan`, `Sosial & Masyarakat`, `Maritim`), pencarian langsung, berita utama (*Hero*), *Pull-to-Refresh*, integrasi WordPress REST API (`www.samuderakepri.co.id`) + *fallback* RSS & *cache offline*, penanganan *error* yang jelas, serta slot AdMob *native* & *adaptive banner* (`AdsConfig.kt`).
+- **Gelar Fakta (`GelarFaktaScreen`)**: Rubrik gelap khusus laporan investigasi mendalam, dokumen publik, dan kanal pengaduan publik langsung ke redaksi via WhatsApp.
+- **Tersimpan (`SavedScreen`)**: Manajemen daftar artikel bertanda (*bookmark*) dan seluruh *cache* berita *offline* agar tetap dapat dibaca tanpa koneksi internet.
+- **Baca Artikel (`ArticleDetailScreen`)**: Tampilan baca dengan bilah progres gulir, tipografi *Merriweather* + *Plus Jakarta Sans*, dukungan skala ukuran font (`Kecil`, `Normal`, `Besar`), *drop-cap*, bagikan berita, tanggapi via WhatsApp, dan buka artikel web asli.
+- **Portal Web (`WebPortalScreen`)**: Peramban *in-app* berbasis Android `WebView` dengan *fallback error* informatif dan tombol Chrome Custom Tabs / peramban eksternal.
+- **Profil & Sinkronisasi Cloud (`ProfileScreen`)**: Pengaturan tema gelap/terang, ukuran teks, *cache offline* otomatis, notifikasi, dukungan *Rewarded Ad* opsional, legalitas PSE Komdigi & lisensi SDK, informasi penerbit (`PT Media Samudera Kepri`) beserta versi build di footer, serta masuk dengan **Google Sign-In (Jetpack Credential Manager)** untuk menyinkronkan preferensi dan artikel tersimpan melalui **Firebase Auth** dan **Cloud Firestore**.
 
-## Fitur Utama & Pembaruan
-- **Integrasi Iklan Interstitial AdMob:** Dukungan penayangan iklan layar penuh pada jeda transisi yang wajar untuk mendukung operasional dan pengembangan konten berita.
-- **Akses Berita Cepat & Ringan:** Membaca berita terkini dan laporan investigasi **Bedah Gelar Fakta** dengan pemuatan halaman yang efisien dan hemat kuota.
-- **Integrasi Kanal Multimedia:** Memudahkan akses ke konten audio-video dan liputan khas Samudera Kepri.
-- **Terhubung dengan Domain Resmi:** Mendukung verifikasi tautan dan *Digital Asset Links* ke `https://www.samuderakepri.co.id`.
+## Stack & Infrastruktur
 
----
+- **Bahasa & UI**: Kotlin, Jetpack Compose, Material 3, *Merriweather*, *Plus Jakarta Sans*.
+- **Layanan Backend & Iklan**: WordPress REST API & RSS (`samuderakepri.co.id`), Firebase Authentication, Cloud Firestore (`firestore.rules`), Google AdMob (`app-ads.txt` terpasang di *root* domain).
+- **Kredensial Rilis Lokal**: *Keystore* rilis disimpan di luar repositori (`C:\Keys\samuderakepri-release.jks`, alias `samuderakepri-key`) dan dikecualikan lewat `.gitignore`.
 
-## Cara Unduh & Instalasi
-1. Buka halaman **Releases** pada repositori ini dan unduh berkas instalasi resmi versi terbaru (`samuderakepri-v2.0.2.0.apk`).
-2. Buka berkas yang sudah diunduh melalui notifikasi peramban atau pengelola berkas (*File Manager*) di perangkat Android Anda.
-3. Jika muncul peringatan keamanan instalasi dari luar toko aplikasi bawaan, izinkan instalasi dari sumber tersebut lalu ketuk **Instal** (atau **Perbarui** bila versi lama sudah terpasang).
+## Build & Distribusi GitHub Releases
 
----
+1. Sinkronkan dependensi dan konfigurasi di Android Studio (**File → Sync Project with Gradle Files**).
+2. Cetak *signed release APK* melalui **Build → Generate Signed App Bundle / APK...** (`release` dengan `C:\Keys\samuderakepri-release.jks`).
+3. Pastikan file sensitif (`*.jks`, `*.keystore`, `keystore.properties`, `local.properties`, `build/`, `app/build/`) tidak ikut di-*commit*.
+4. Terbitkan **GitHub Release** (misalnya tag `v2.0.3.0.0`) dan lampirkan berkas `.apk` rilis pada bagian **Assets**.
 
-## Catatan Pengembangan
-- Berkas *keystore* (`.jks`, `.keystore`, `debug.keystore`) dan konfigurasi lokal (`local.properties`) tidak disimpan di dalam repositori publik.
-- Untuk distribusi resmi di **Google Play Console**, gunakan *signed Android App Bundle* (`.aab`) dengan *keystore* rilis yang dikelola secara aman.
+## Penerbit
+
+**PT Media Samudera Kepri**  
+Situs Resmi: [https://samuderakepri.co.id](https://samuderakepri.co.id)
